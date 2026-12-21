@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-lyra"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Orpheus TTS 3B text-to-speech custom node for ComfyUI"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -11,12 +11,11 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "pedalboard",
@@ -38,8 +37,11 @@ Repository = "https://github.com/hoyt-harness/ComfyUI-Lyra"
 Issues = "https://github.com/hoyt-harness/ComfyUI-Lyra/issues"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
 
 [tool.hatch.build.targets.wheel]
 include = [
@@ -54,7 +56,6 @@ default-groups = ["dev"]
 dev = [
     "ruff>=0.4.0",
     "pyright>=1.1.400",
-    "safety>=3.0.0",
     "bandit>=1.7.8",
     "pip-licenses>=4.4.0",
     "pytest>=8.0.0",
@@ -62,7 +63,7 @@ dev = [
 ]
 
 [tool.pyright]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 typeCheckingMode = "basic"
 reportMissingImports = "warning"
 reportMissingTypeStubs = false
@@ -81,7 +82,7 @@ exclude = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "C4", "PERF", "S"]
